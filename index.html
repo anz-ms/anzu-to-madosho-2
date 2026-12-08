@@ -470,6 +470,10 @@ body{grid-template-columns:minmax(0,1fr);justify-items:center}
  .battle-deck .answer{min-height:52px;font-size:20px}
  .home-scene{flex:0 0 auto;height:clamp(300px,50dvh,430px)}
  .home-scene .bg{object-fit:cover;object-position:100% 50%}
+ /* あんずを画面幅の約75%に置く（シーンごとにあんずの位置が違うため個別指定） */
+ .home-scene.sea-home .bg,.home-scene[data-bg="ship_home"] .bg{object-position:70% 50%}
+ .home-scene[data-bg="shop_1_dusty"] .bg{object-position:77% 50%}
+ .home-scene[data-bg="shop_2_tidy"] .bg,.home-scene[data-bg="shop_3_busy"] .bg{object-position:95% 50%}
  .top-tools .tool{min-width:44px}
 }
 @media(min-width:701px) and (max-aspect-ratio:4/5){
@@ -1697,7 +1701,7 @@ function homeMessage(){const turn=store.turn||0,weak=weakList().length,n=nextAdv
  return{face:'smile',text:['船の部品、少しずつそろってきたね。','ひと息ついたら、また行こう。',addr()+'のおかげで、港がにぎやかになってきたよ。'][turn%3]};}
 function renderHome(){const sc=pendingScene();if(sc&&!active()){playScene(sc,()=>{screen='home';render();});return;}
  const n=nextAdventure(),goal=nextGoal(),msg=homeMessage(),resumable=active();
- main.innerHTML='<section class="scene home-scene'+(store.ended?' sea-home':'')+'">'+image(shopKey(),'bg',store.ended?'船の上':'あんずの店')+'<div class="home-copy"><h1>言葉を、<br>舵に。</h1>'+(goal?'<p class="unlock-note"><span>次</span><strong>'+esc(goal.text)+'</strong></p>':'')+'<button class="pill nameplate" id="nameplate" aria-label="称号 '+esc(currentTitle())+'"><strong>'+esc(currentTitle())+'</strong><span class="name-pen" aria-hidden="true">✎</span></button></div></section>'
+ main.innerHTML='<section class="scene home-scene'+(store.ended?' sea-home':'')+'" data-bg="'+shopKey()+'">'+image(shopKey(),'bg',store.ended?'船の上':'あんずの店')+'<div class="home-copy"><h1>言葉を、<br>舵に。</h1>'+(goal?'<p class="unlock-note"><span>次</span><strong>'+esc(goal.text)+'</strong></p>':'')+'<button class="pill nameplate" id="nameplate" aria-label="称号 '+esc(currentTitle())+'"><strong>'+esc(currentTitle())+'</strong><span class="name-pen" aria-hidden="true">✎</span></button></div></section>'
   +'<div class="home-bottom"><nav class="home-actions" id="home-actions" aria-label="メニュー"><div class="home-main" id="home-main"></div><div class="home-sub" id="home-sub"></div></nav>'+msgWin({face:msg.face,text:msg.text,cls:'home-msg',narration:!!msg.narration})+'</div>';
  $('nameplate').onclick=()=>{bookTab='titles';screen='book';render();};
  const mainRow=$('home-main'),sub=$('home-sub');
